@@ -1,0 +1,609 @@
+@let ui = langService.ui();
+
+<!-- Sticky Navigation -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="#" class="brand" (click)="closeMobileMenu()">
+      <span class="brand-prompt">&gt;_</span>
+      <span class="brand-name">{{ profile.domain }}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#architecture" [class.active]="activeSection() === 'architecture'">{{ ui.nav.architecture }}</a>
+      <a href="#projects" [class.active]="activeSection() === 'projects'">{{ ui.nav.projects }}</a>
+      <a href="#experience" [class.active]="activeSection() === 'experience'">{{ ui.nav.experience }}</a>
+      <a href="#stack" [class.active]="activeSection() === 'stack'">{{ ui.nav.stack }}</a>
+      <a href="#contact" [class.active]="activeSection() === 'contact'">{{ ui.nav.contact }}</a>
+      <a
+        [href]="profile.horariosUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-live-link inline-icon-link"
+      >
+        <app-icon name="calendar" [size]="15" />
+        <span>horarios.fiturra.me</span>
+      </a>
+    </nav>
+
+    <div class="nav-controls">
+      <button
+        type="button"
+        role="switch"
+        class="theme-switch"
+        [class.is-light]="themeService.theme() === 'light'"
+        [attr.aria-checked]="themeService.theme() === 'light'"
+        (click)="themeService.toggle()"
+        [attr.title]="themeService.theme() === 'dark' ? ui.nav.switchToLight : ui.nav.switchToDark"
+        [attr.aria-label]="themeService.theme() === 'dark' ? ui.nav.switchToLight : ui.nav.switchToDark"
+      >
+        <span class="switch-track-icon left" aria-hidden="true">
+          <app-icon name="moon" [size]="12" />
+        </span>
+        <span class="switch-track-icon right" aria-hidden="true">
+          <app-icon name="sun" [size]="12" />
+        </span>
+        <span class="switch-thumb">
+          @if (themeService.theme() === 'dark') {
+            <app-icon name="moon" [size]="13" />
+          } @else {
+            <app-icon name="sun" [size]="13" />
+          }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="ctrl-btn lang-btn mono"
+        [class.is-en]="langService.lang() === 'en'"
+        (click)="langService.toggle()"
+        aria-label="Switch language"
+        title="ES / EN"
+      >
+        <app-icon name="globe" [size]="14" class="lang-globe" />
+        <span class="lang-code-wrap">
+          @if (langService.lang() === 'es') {
+            <span class="lang-code">ES</span>
+          } @else {
+            <span class="lang-code">EN</span>
+          }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="ctrl-btn ctrl-btn-icon mobile-toggle"
+        [class.is-open]="mobileMenuOpen()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        (click)="toggleMobileMenu()"
+        aria-label="Menu"
+      >
+        <span class="hamburger" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="collapse-panel mobile-menu-panel" [class.is-open]="mobileMenuOpen()">
+    <div class="collapse-inner">
+      <div class="mobile-menu">
+        <div class="container mobile-menu-inner">
+          <a href="#architecture" (click)="closeMobileMenu()">{{ ui.nav.architecture }}</a>
+          <a href="#projects" (click)="closeMobileMenu()">{{ ui.nav.projects }}</a>
+          <a href="#experience" (click)="closeMobileMenu()">{{ ui.nav.experience }}</a>
+          <a href="#stack" (click)="closeMobileMenu()">{{ ui.nav.stack }}</a>
+          <a href="#contact" (click)="closeMobileMenu()">{{ ui.nav.contact }}</a>
+          <a
+            [href]="profile.horariosUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-live-link inline-icon-link"
+          >
+            <app-icon name="calendar" [size]="15" />
+            <span>horarios.fiturra.me</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- Hero -->
+  <section class="hero section">
+    <div class="container hero-inner">
+      <div class="status-pill mono">
+        <span class="status-dot"></span>
+        <span>{{ ui.hero.badge }}</span>
+      </div>
+
+      <h1 class="hero-title">
+        {{ profile.name }}
+        <span class="hero-role">{{ ui.hero.role }}</span>
+      </h1>
+
+      <p class="hero-summary">{{ ui.hero.summary }}</p>
+
+      <div class="hero-actions">
+        <a
+          [href]="profile.horariosUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          <app-icon name="calendar" [size]="16" />
+          <span>{{ ui.hero.ctaLive }}</span>
+        </a>
+        <a href="#projects" class="btn btn-secondary">
+          {{ ui.hero.ctaProjects }}
+        </a>
+        <a [href]="profile.cvUrl" download class="btn btn-ghost">
+          <app-icon name="download" [size]="15" />
+          <span>{{ ui.hero.ctaCv }}</span>
+        </a>
+      </div>
+
+      <div class="hero-links mono">
+        <a
+          [href]="profile.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-icon-link"
+        >
+          <app-icon name="github" [size]="15" />
+          <span>{{ profile.githubHandle }}</span>
+        </a>
+        <a
+          [href]="profile.linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-icon-link"
+        >
+          <app-icon name="linkedin" [size]="15" />
+          <span>{{ profile.linkedinHandle }}</span>
+        </a>
+        <a [href]="'mailto:' + profile.email" class="inline-icon-link">
+          <app-icon name="mail" [size]="15" />
+          <span>{{ profile.email }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture & Engineering Pillars -->
+  <section id="architecture" class="section section-bordered section-alt">
+    <div class="container">
+      <div class="section-header" appReveal>
+        <span class="eyebrow mono">{{ ui.pillars.eyebrow }}</span>
+        <h2 class="section-title">{{ ui.pillars.title }}</h2>
+        <p class="section-subtitle">{{ ui.pillars.subtitle }}</p>
+      </div>
+
+      <div class="pillars-grid">
+        @for (pillar of pillars; track pillar.id; let i = $index) {
+          <article class="card pillar-card" appReveal [revealDelay]="i * 100">
+            <span class="pillar-tag mono">{{ pillar.tag }}</span>
+            <h3 class="card-title">{{ langService.t(pillar.title) }}</h3>
+            <p class="card-text">{{ langService.t(pillar.description) }}</p>
+            <div class="tag-list">
+              @for (item of pillar.focus; track item) {
+                <span class="tag mono">{{ item }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Live Project -->
+  <section class="section section-bordered">
+    <div class="container">
+      <article class="card featured-card" appReveal>
+        <div class="featured-top">
+          <div>
+            <div class="featured-meta mono">
+              <span class="badge badge-live">{{ ui.featured.eyebrow }}</span>
+              <span class="muted">{{ featured.period }}</span>
+            </div>
+            <h2 class="featured-title">{{ langService.t(featured.title) }}</h2>
+            <p class="featured-subtitle">{{ langService.t(featured.subtitle) }}</p>
+          </div>
+
+          <div class="featured-links">
+            @for (link of featured.links; track link.url) {
+              <a
+                [href]="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm"
+                [class.btn-primary]="link.primary"
+                [class.btn-ghost]="!link.primary"
+              >
+                <app-icon [name]="link.primary ? 'calendar' : 'github'" [size]="15" />
+                <span>{{ langService.t(link.label) }}</span>
+              </a>
+            }
+          </div>
+        </div>
+
+        <p class="card-text featured-summary">{{ langService.t(featured.summary) }}</p>
+
+        @if (featured.metrics?.length) {
+          <div class="metrics-grid">
+            @for (m of featured.metrics; track m.value; let i = $index) {
+              <div class="metric-box" appReveal [revealDelay]="i * 100">
+                <div class="metric-value mono">{{ m.value }}</div>
+                <div class="metric-label">{{ langService.t(m.label) }}</div>
+              </div>
+            }
+          </div>
+        }
+
+        @if (featured.diagramId) {
+          <div class="diagram-block">
+            <div class="block-label mono">{{ ui.featured.architectureTitle }}</div>
+            <app-architecture-diagram [diagramId]="featured.diagramId" />
+          </div>
+        }
+
+        <div class="tag-list">
+          @for (tech of featured.stack; track tech) {
+            <span class="tag mono">{{ tech }}</span>
+          }
+        </div>
+
+        @if (featured.adrs?.length) {
+          <div class="adr-section">
+            <button type="button" class="adr-toggle mono" (click)="toggleFeaturedAdrs()">
+              <app-icon
+                name="chevron-right"
+                [size]="15"
+                class="chevron-icon"
+                [class.open]="featuredAdrsOpen()"
+              />
+              <span>
+                {{ featuredAdrsOpen() ? ui.featured.adrToggleHide : ui.featured.adrToggleShow }}
+              </span>
+            </button>
+
+            <div class="collapse-panel" [class.is-open]="featuredAdrsOpen()">
+              <div class="collapse-inner">
+                <div class="adr-grid">
+                  @for (adr of featured.adrs; track adr.decision.es) {
+                    <div class="adr-item">
+                      <div class="adr-decision">{{ langService.t(adr.decision) }}</div>
+                      <p class="adr-rationale">{{ langService.t(adr.rationale) }}</p>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </article>
+    </div>
+  </section>
+
+  <!-- Projects & Case Studies -->
+  <section id="projects" class="section section-bordered section-alt">
+    <div class="container">
+      <div class="section-header-row" appReveal>
+        <div class="section-header">
+          <span class="eyebrow mono">{{ ui.projects.eyebrow }}</span>
+          <h2 class="section-title">{{ ui.projects.title }}</h2>
+          <p class="section-subtitle">{{ ui.projects.subtitle }}</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Project categories">
+          @for (cat of categories; track cat) {
+            <button
+              type="button"
+              role="tab"
+              class="filter-btn mono"
+              [class.active]="selectedCategory() === cat"
+              [attr.aria-selected]="selectedCategory() === cat"
+              (click)="setCategory(cat)"
+            >
+              {{ ui.projects.filters[cat] }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        @for (project of filteredProjects(); track project.id; let i = $index) {
+          <article class="card project-card" appReveal [revealDelay]="(i % 2) * 100">
+            <div class="project-body">
+              <div class="project-meta mono">
+                <span
+                  class="badge"
+                  [class.badge-live]="project.visibility === 'live'"
+                  [class.badge-cli]="project.visibility === 'open-source'"
+                  [class.badge-private]="project.visibility === 'private-case-study'"
+                  [class.badge-progress]="project.visibility === 'in-progress'"
+                >
+                  {{ ui.projects.visibility[project.visibility] }}
+                </span>
+                <span class="muted">{{ project.period }}</span>
+              </div>
+
+              <h3 class="card-title">{{ langService.t(project.title) }}</h3>
+              <p class="project-subtitle mono">{{ langService.t(project.subtitle) }}</p>
+              <p class="card-text">{{ langService.t(project.summary) }}</p>
+
+              @if (project.diagramId) {
+                <div class="mini-diagram">
+                  <span class="block-label mono">{{ ui.projects.diagramLabel }}</span>
+                  <app-architecture-diagram [diagramId]="project.diagramId" />
+                </div>
+              }
+
+              @if (project.terminal) {
+                <div class="terminal-box mono">
+                  <div class="terminal-bar">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="terminal-title">bash</span>
+                  </div>
+                  <div class="terminal-content">
+                    <div class="term-line term-cmd" style="--line-idx: 0">
+                      <span class="term-prompt">$</span> {{ project.terminal.command }}<span class="term-cursor" aria-hidden="true"></span>
+                    </div>
+                    @for (line of project.terminal.output; track line; let idx = $index) {
+                      <div class="term-line term-out" [style.--line-idx]="idx + 1">{{ line }}</div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="project-footer">
+              <div class="tag-list">
+                @for (tech of project.stack; track tech) {
+                  <span class="tag mono">{{ tech }}</span>
+                }
+              </div>
+
+              <div class="project-actions">
+                @if (project.adrs?.length) {
+                  <button
+                    type="button"
+                    class="adr-toggle mono"
+                    (click)="toggleAdr(project.id)"
+                  >
+                    <app-icon
+                      name="chevron-right"
+                      [size]="15"
+                      class="chevron-icon"
+                      [class.open]="isAdrOpen(project.id)"
+                    />
+                    <span>
+                      {{ isAdrOpen(project.id) ? ui.projects.hideAdrButton : ui.projects.adrButton }}
+                    </span>
+                  </button>
+                }
+
+                @if (project.links?.length) {
+                  <div class="project-links">
+                    @for (link of project.links; track link.url) {
+                      <a
+                        [href]="link.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-inline inline-icon-link mono"
+                      >
+                        <app-icon name="github" [size]="15" />
+                        <span>{{ langService.t(link.label) }}</span>
+                      </a>
+                    }
+                  </div>
+                }
+              </div>
+
+              @if (project.adrs?.length) {
+                <div class="collapse-panel" [class.is-open]="isAdrOpen(project.id)">
+                  <div class="collapse-inner">
+                    <div class="adr-list-compact">
+                      @for (adr of project.adrs; track adr.decision.es) {
+                        <div class="adr-item">
+                          <div class="adr-decision">{{ langService.t(adr.decision) }}</div>
+                          <p class="adr-rationale">{{ langService.t(adr.rationale) }}</p>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section id="experience" class="section section-bordered">
+    <div class="container">
+      <div class="section-header" appReveal>
+        <span class="eyebrow mono">{{ ui.experience.eyebrow }}</span>
+        <h2 class="section-title">{{ ui.experience.title }}</h2>
+      </div>
+
+      <div class="exp-layout">
+        <div class="timeline">
+          @for (item of experience; track item.id; let i = $index) {
+            <article class="card exp-card" appReveal [revealDelay]="i * 80">
+              <div class="exp-head">
+                <div>
+                  <h3 class="card-title">{{ langService.t(item.role) }}</h3>
+                  <div class="exp-org">
+                    {{ langService.t(item.organization) }} · {{ item.location }}
+                  </div>
+                </div>
+                <span class="exp-period mono" [class.current]="item.current">
+                  {{ langService.t(item.period) }}
+                </span>
+              </div>
+
+              <ul class="exp-list">
+                @for (bullet of item.highlights; track bullet.es) {
+                  <li>{{ langService.t(bullet) }}</li>
+                }
+              </ul>
+
+              @if (item.stack?.length) {
+                <div class="tag-list">
+                  @for (s of item.stack; track s) {
+                    <span class="tag mono">{{ s }}</span>
+                  }
+                </div>
+              }
+            </article>
+          }
+        </div>
+
+        <aside class="card edu-card" appReveal [revealDelay]="120">
+          <span class="eyebrow mono">{{ ui.experience.educationTitle }}</span>
+          <h3 class="edu-inst">{{ education.institution }}</h3>
+          <p class="edu-degree">{{ langService.t(education.degree) }}</p>
+          <div class="edu-meta mono">
+            {{ langService.t(education.period) }} · {{ education.location }}
+          </div>
+
+          <div class="award-box">
+            <span class="award-label mono">
+              <app-icon name="award" [size]="15" />
+              <span>{{ ui.experience.awardLabel }}</span>
+            </span>
+            <p class="award-text">{{ langService.t(education.award) }}</p>
+          </div>
+
+          <div class="courses-block">
+            <span class="block-label mono">{{ ui.experience.coursesLabel }}</span>
+            <div class="tag-list">
+              @for (course of education.courses[langService.lang()]; track course) {
+                <span class="tag">{{ course }}</span>
+              }
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="stack" class="section section-bordered section-alt">
+    <div class="container">
+      <div class="section-header" appReveal>
+        <span class="eyebrow mono">{{ ui.skills.eyebrow }}</span>
+        <h2 class="section-title">{{ ui.skills.title }}</h2>
+        <p class="section-subtitle">{{ ui.skills.subtitle }}</p>
+      </div>
+
+      <div class="skills-grid">
+        @for (group of skillGroups; track group.id; let i = $index) {
+          <div class="card skill-card" appReveal [revealDelay]="(i % 3) * 100">
+            <h3 class="skill-title mono">{{ langService.t(group.title) }}</h3>
+            <div class="tag-list">
+              @for (item of group.items; track item) {
+                <span class="tag">{{ item }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="card skill-card" appReveal [revealDelay]="140">
+          <h3 class="skill-title mono">{{ ui.skills.languagesLabel }}</h3>
+          <div class="spoken-list">
+            @for (sp of spokenLanguages; track sp.name.es) {
+              <div class="spoken-row">
+                <span>{{ langService.t(sp.name) }}</span>
+                <span class="tag mono">{{ langService.t(sp.level) }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Contact & Footer -->
+<footer id="contact" class="footer section-bordered">
+  <div class="container footer-inner">
+    <div class="footer-top" appReveal>
+      <div class="footer-copy">
+        <span class="eyebrow mono">{{ ui.footer.eyebrow }}</span>
+        <h2 class="footer-title">{{ ui.footer.title }}</h2>
+        <p class="section-subtitle">{{ ui.footer.subtitle }}</p>
+      </div>
+
+      <div class="footer-actions">
+        <a [href]="'mailto:' + profile.email" class="btn btn-primary">
+          <app-icon name="mail" [size]="16" />
+          <span>{{ profile.email }}</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost btn-icon"
+          [class.copied]="copiedEmail()"
+          (click)="copyEmail()"
+          [attr.aria-label]="copiedEmail() ? ui.footer.copied : ui.footer.copyEmail"
+          [attr.title]="copiedEmail() ? ui.footer.copied : ui.footer.copyEmail"
+        >
+          @if (copiedEmail()) {
+            <app-icon name="check" [size]="17" />
+          } @else {
+            <app-icon name="copy" [size]="17" />
+          }
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom mono">
+      <div class="footer-links">
+        <a
+          [href]="profile.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          <app-icon name="github" [size]="16" />
+          <span>GitHub</span>
+        </a>
+
+        <a
+          [href]="profile.linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          <app-icon name="linkedin" [size]="16" />
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          [href]="profile.horariosUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          <app-icon name="calendar" [size]="16" />
+          <span>horarios.fiturra.me</span>
+        </a>
+
+        <a [href]="profile.cvUrl" download class="footer-link">
+          <app-icon name="file-download" [size]="16" />
+          <span>CV (PDF)</span>
+        </a>
+      </div>
+      <div class="footer-meta">
+        © {{ currentYear }} {{ profile.name }} · {{ ui.footer.builtWith }}
+      </div>
+    </div>
+  </div>
+</footer>

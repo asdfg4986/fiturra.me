@@ -1,0 +1,18 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/cv/*", "/assets/*", "/*.{css,js,ico,svg,png,jpg,webp,pdf,json}"]
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+  },
+  "mimeTypes": {
+    ".svg": "image/svg+xml",
+    ".pdf": "application/pdf",
+    ".json": "application/json"
+  }
+}
